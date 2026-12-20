@@ -8,7 +8,8 @@ fester Reihenfolge an.*
 
 Branch `v2021.1.x` passt zu Gluon v2021.1.x (Ende `3181e496`, OpenWrt 19.07)
 und zum Feed-Branch `v2021.1.x`. Angelegt am 04.10.2026 für die Überarbeitung
-der Sackgasse (FirmwareConfigs `v2021.x`, `docs/ueberarbeitung-2026.md`). Die
+der Sackgasse (siehe README von
+[FirmwareConfigs `v2021.x`](https://github.com/Neanderfunk/FirmwareConfigs/tree/v2021.x)). Die
 Statusseiten- und Setup-Mode-Patches der höheren Branches sind hier, soweit
 übernommen, zurückportiert (unten); OWE, privates WLAN und der eigene
 Übersetzungskatalog fehlen.
