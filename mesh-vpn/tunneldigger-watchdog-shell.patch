@@ -1,4 +1,4 @@
-From: adorfer <adorferen@gmail.com>
+From: Freifunk im Neanderland <projekt@neanderfunk.de>
 Subject: [PATCH] gluon-mesh-vpn-tunneldigger: Watchdog als Shell, ohne WAN-IPv4 kein Neustart
 
 Port von Neanderfunk gluon-patches-fixes lowmem/tunneldigger-watchdog-shell

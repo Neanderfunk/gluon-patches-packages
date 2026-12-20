@@ -1,6 +1,6 @@
 Gluon-Statuspage (2021.1, Sackgasse): Stationsabfrage fuer den Signalgraphen alle 300 statt 150 ms
 
-Entscheidung adorfer 06.10.2026. Gemessen am 841v9 (24100425bro) mit offener
+Entscheidung 06.10.2026. Gemessen am 841v9 (24100425bro) mit offener
 Statusseite: Load 0,09 -> 0,17-0,21, davon ~11 % CPU in providers/stations
 (nl80211-Stationsliste alle 150 ms) samt Kernel-Arbeit (kworker). statistics
 (3 s) und neighbours-batadv (10 s) kosten kaum etwas und bleiben. Der

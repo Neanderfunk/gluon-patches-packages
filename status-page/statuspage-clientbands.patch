@@ -5,7 +5,7 @@ ohne das Band (841 ohne 5 GHz, CPE510/NanoStation M5 ohne 2.4 GHz, ERX ohne
 WLAN) - dort steht dauerhaft 0. Die Zeile erscheint jetzt nur, wenn es ein
 wifi-device mit diesem Band gibt (uci wireless; unter OpenWrt 19.07 hwmode
 11g/11ng bzw. 11a/11na wie gluon.wireless.foreach_radio, band 2g/5g fuer
-neuere Staende). Gemeldet von adorfer 07.10.2026, Gegenstueck zu
+neuere Staende). Gemeldet 07.10.2026, Gegenstueck zu
 statuspage-clientbands in gluon-patches-packages v2025.1.x.
 
 Setzt auf dem Zustand nach statuspage-stations-300ms auf.

@@ -24,7 +24,7 @@ Zusaetzlich zu Gluon:
   (WAN "Uplink/VPN" bzw. "Uplink/VPN, Mesh" mit mesh_wan, LAN "Mesh" mit
   mesh_lan, sonst "Client"). LAN hinter dem Switch (eth0.1) kennt respondd
   nicht einzeln, dafuer eine Zeile "LAN  Mesh" (wie 2025.1 statuspage-
-  portroles/-linkformat, Wunsch adorfer 04.10.2026).
+  portroles/-linkformat, Wunsch vom 04.10.2026).
 - Live: alles aus neanderfunk-respondd wird beim Laden gerendert und danach
   ueber die EventSource von /cgi-bin/dyn/statistics nachgesetzt
   (data-statistics). Ohne neanderfunk-respondd fehlen diese Zeilen.

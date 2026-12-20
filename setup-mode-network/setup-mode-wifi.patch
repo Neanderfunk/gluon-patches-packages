@@ -22,7 +22,7 @@ bleibt hier nur:
 Unsere site.conf: start = 'button', security = 'open'. Beim Genexis Pulse
 EX400 zaehlt die kapazitive WPS-Flaeche als Taste; sie loest bekanntermassen
 auch von selbst aus (deshalb nimmt Gluon sie vom Langdruck aus), das offene
-Setup-WLAN kann dort also ohne Finger angehen. Hingenommen (adorfer,
+Setup-WLAN kann dort also ohne Finger angehen. Hingenommen (
 13.09.2026): bei der Einrichtung hat man das Geraet im Blick.
 
 Ohne das Paket (x86, ERX, oder start = 'off') aendert beides nichts: br-setup
