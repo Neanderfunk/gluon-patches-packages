@@ -22,8 +22,7 @@ sie steht nur im HTML beim Laden: "Privates WLAN: an (<SSID>)", live wechselt
 an/aus. Neue Formatierer nfSsid und nfOnOff in status-page.js/.min.js, Texte
 'on'/'off' aus dem Katalog per data-translations.
 
-Setzt auf dem Zustand nach statuspage-darkmode.sh auf (letzter Patch der
-Statusseite).
+Setzt auf dem Zustand nach statuspage-darkmode.sh auf.
 
 diff --git a/package/gluon-status-page/files/lib/gluon/status-page/view/status-page.html b/package/gluon-status-page/files/lib/gluon/status-page/view/status-page.html
 index 6bdc96e..dc1b730 100644

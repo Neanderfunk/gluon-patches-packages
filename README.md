@@ -1,19 +1,19 @@
 # Gluon-Patches zu den Neanderfunk-Paketen
 
-*Patches for Gluon v2025.1.x / OpenWrt 24.10 that go together with packages
-from the [Neanderfunk/packages](https://github.com/Neanderfunk/packages) feed:
-an extended status page (neanderfunk-respondd, neanderfunk-ssid-changer) and
-setup-mode network services (neanderfunk-setup-mode, neanderfunk-setup-wifi).
-Used by Freifunk im Neanderland (Neanderfunk). `apply.sh` applies all of them
-in order.*
+*Patches für Gluon v2025.1.x / OpenWrt 24.10, die zu Paketen aus dem Feed
+[Neanderfunk/packages](https://github.com/Neanderfunk/packages) gehören: eine
+erweiterte Statusseite (neanderfunk-respondd, neanderfunk-ssid-changer), der
+Config-Mode und Netzdienste im Setup-Mode (neanderfunk-setup-mode,
+neanderfunk-setup-wifi). Im Einsatz bei Freifunk im Neanderland (Neanderfunk).
+`apply.sh` wendet alle in fester Reihenfolge an.*
 
 Änderungen an Gluon-Dateien, die Pakete aus dem Feed
 [Neanderfunk/packages](https://github.com/Neanderfunk/packages) ergänzen. Sie
 liegen nicht im Feed selbst: Der Feed wird unter `gluon/packages/<name>`
 eingehängt, die Patches laufen aber vom Gluon-Verzeichnis aus.
 
-Die Zweige folgen Gluon: `v2025.1.x` passt zu Gluon v2025.1.x (OpenWrt 24.10,
-Kernel 6.6) und zum Feed-Zweig `v2025.1.x`; `v2023.2.x` zu Gluon v2023.2.x.
+Die Branches folgen Gluon: `v2025.1.x` passt zu Gluon v2025.1.x (OpenWrt 24.10,
+Kernel 6.6) und zum Feed-Branch `v2025.1.x`; `v2023.2.x` zu Gluon v2023.2.x.
 
 Auf `v2025.1.x` ist die Statusseiten-Kette gegen die 2025.1-Statusseite neu
 aufgesetzt: SSID und HT-Modus je Radio stehen dort schon upstream (7c040c2d),
@@ -58,10 +58,15 @@ umgeschrieben hat.
 | `status-page/statuspage-darkmode.sh` | Statusseite: Darkmode nach `prefers-color-scheme`, Farben aus dem Darkmode von `neanderfunk-config-mode-theme` | |
 | `status-page/statuspage-ssid-owe-private.sh` | Statusseite: SSID des OWE-BSS und des privaten WLANs je Radio, sonst "aus"; nie den Schlüssel | `neanderfunk-status-page` |
 | `status-page/statuspage-gateway-name.sh` | Statusseite: Gateway mit Hostnamen (per respondd vom Gateway selbst), MAC als Tooltip | `neanderfunk-status-page` (CGI `gateway-name`) |
+| `status-page/statuspage-distance-wired.sh` | Statusseite: Entfernung nur bei WLAN-Nachbarn setzen; behebt einen TypeError aus Gluon bei Nachbarn am Kabel | |
+| `status-page/statuspage-portroles.sh` | Statusseite: Rolle je Ethernet-Port (DSA) bzw. je Portgruppe (swconfig) | `neanderfunk-status-page`, je Port verschieden mit `neanderfunk-port-roles` |
+| `status-page/statuspage-linkformat.sh` | Statusseite: Ethernet-Link als „1000 FDX“ / „100 HDX“ | `neanderfunk-respondd` |
+| `status-page/statuspage-clientbands.sh` | Statusseite: Clients je Band nur für Bänder, die das Gerät hat | |
+| `status-page/statuspage-nextnode.sh` | Statusseite: Zeile „Next node“ mit IPv4, IPv6 und Namen als Links | `neanderfunk-status-page` |
+| `status-page/statuspage-compact.sh` | Statusseite: senkrechte Abstände etwa halbiert | |
 | `status-page/statuspage-ddhcpd.sh` | Statusseite: Block „DHCP (ddhcpd)“ mit Pool, Leases, Roaming seit Start und IPv4-Clients, live | `neanderfunk-respondd`, `neanderfunk-status-page`, `neanderfunk-ddhcpd` |
 | `status-page/statuspage-domaincode.sh` | Statusseite: Domain-Code hinter dem Domainnamen, etwa „Neanderfunk Diaspora (21_dias)“ | |
 | `status-page/statuspage-domainhelper.sh` | Statusseite: höchstens eine Zeile „Domain-Helfer“, nur wenn neanderfunk-domainhelper gerade etwas tut | neanderfunk-respondd 2, neanderfunk-domainhelper |
-| `status-page/statuspage-distance-wired.sh` | Statusseite: Entfernung nur bei WLAN-Nachbarn setzen; behebt einen TypeError aus Gluon bei Nachbarn am Kabel | |
 | `setup-mode-network/setup-mode-hostnames.sh` | `gluon.setup` und `setup.gluon` per DNS auf 192.168.1.1 | |
 | `setup-mode-network/setup-mode-captive.sh` | Portal-Erkennung der Clients führt auf die Setup-Seite | |
 | `setup-mode-network/setup-mode-wifi.sh` | dnsmasq an br-setup, Portal-Umleitung | `neanderfunk-setup-wifi` |
@@ -85,7 +90,9 @@ Alle Skripte laufen post-update. `setup-mode-hostnames` und
 * **`status-page/`** ist eine Kette auf dieselbe Datei: `moredetails` →
   `ssid` → `hwdetails` → `ethlinks` → `ssidchanger-zaehler` → `respondd` →
   `web-static-version` → `i18n` → `ssid-owe-private` (setzt auf `i18n` auf,
-  läuft nach `darkmode`) → `gateway-name` → `distance-wired`. Nur in dieser Reihenfolge oder als Ganzes übernehmen.
+  läuft nach `darkmode`) → `gateway-name` → `distance-wired` → `portroles` → `linkformat` →
+  `clientbands` → `nextnode` → `compact` → `ddhcpd` → `domaincode` →
+  `domainhelper`, wie in `apply.sh`. Nur in dieser Reihenfolge oder als Ganzes übernehmen.
   `statuspage-i18n` braucht das Feed-Paket `neanderfunk-status-page` für die
   Übersetzungen; ohne es erscheinen die Zeilen englisch.
   `statuspage-darkmode` ändert nur das Stylesheet und hängt an keinem
@@ -106,19 +113,7 @@ Alle Skripte laufen post-update. `setup-mode-hostnames` und
   [gluon-patches-fixes](https://github.com/Neanderfunk/gluon-patches-fixes))
   berührt.
 
-## Herkunft und Lizenz
-
-Herausgelöst aus Neanderfunk/FirmwareConfigs (bis September 2026
-Neanderfunk/firmware), Stand `851194f217a7fb165d101ed9c7b12a2597a9029e`,
-Verzeichnisse `patches/status-page/` und `patches/setup-mode-network/`. Die
-Geschichte der einzelnen Dateien steht dort.
-
-`lib-patch.sh` ist eine Kopie; jedes Patch-Repo trägt seine eigene, damit es
-allein nutzbar bleibt.
-
-Skripte (`apply.sh`, `lib-patch.sh`, `*/*.sh`): BSD-3-Clause, siehe
-`LICENSE`. Patchdateien stehen unter der Lizenz des Projekts, das sie
-ändern: Gluon BSD-2-Clause.
+## Einzelne Patches
 
 ### status-page/statuspage-portroles
 
@@ -277,3 +272,16 @@ lua5.1 config-mode/geo-location-domain-map.test.lua <gluon>/package/gluon-config
 
 Das Verhalten im Browser ist noch nicht am Gerät geprüft.
 
+## Herkunft und Lizenz
+
+Herausgelöst aus Neanderfunk/FirmwareConfigs (bis September 2026
+Neanderfunk/firmware), Stand `851194f217a7fb165d101ed9c7b12a2597a9029e`,
+Verzeichnisse `patches/status-page/` und `patches/setup-mode-network/`. Die
+Geschichte der einzelnen Dateien steht dort.
+
+`lib-patch.sh` ist eine Kopie; jedes Patch-Repo trägt seine eigene, damit es
+allein nutzbar bleibt.
+
+Skripte (`apply.sh`, `lib-patch.sh`, `*/*.sh`): BSD-3-Clause, siehe
+`LICENSE`. Patchdateien stehen unter der Lizenz des Projekts, das sie
+ändern: Gluon BSD-2-Clause.

@@ -19,7 +19,7 @@ Laeuft der Daemon nicht, steht nur "Status: aus" da.
 Wunsch adorfer (06.11.2026, ueber Supernodes und Routing). Texte im Katalog
 neanderfunk-status-page. Ohne neanderfunk-ddhcpd kein Block.
 
-Ein eigener Patch am Ende der Statusseiten-Kette, nach statuspage-compact.
+Ein eigener Patch der Statusseiten-Kette, nach statuspage-compact.
 
 diff --git a/package/gluon-status-page/files/lib/gluon/status-page/view/status-page.html b/package/gluon-status-page/files/lib/gluon/status-page/view/status-page.html
 index 44606655..ea31dc83 100644

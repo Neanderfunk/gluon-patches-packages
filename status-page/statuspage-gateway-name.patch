@@ -18,8 +18,7 @@ also genau das bisherige Bild. Ohne das Feed-Paket antwortet das CGI mit
 404, dann bleibt es bei der MAC. Gemessen am 03.10. auf WDR3600, 1043v2
 und M60 (26100213bro): erster Aufruf ~2,3 s, danach aus dem Zwischenspeicher.
 
-Setzt auf dem Zustand nach statuspage-ssid-owe-private.sh auf (letzter
-Patch der Statusseite).
+Setzt auf dem Zustand nach statuspage-ssid-owe-private.sh auf.
 
 diff --git a/package/gluon-status-page/files/lib/gluon/status-page/view/status-page.html b/package/gluon-status-page/files/lib/gluon/status-page/view/status-page.html
 index dc1b730..2211126 100644
