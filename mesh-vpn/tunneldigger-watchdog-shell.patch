@@ -1,18 +1,19 @@
 From: adorfer <adorferen@gmail.com>
-Subject: [PATCH] gluon-mesh-vpn-tunneldigger: watchdog in shell, no restart without WAN IPv4
+Subject: [PATCH] gluon-mesh-vpn-tunneldigger: Watchdog als Shell, ohne WAN-IPv4 kein Neustart
 
-Port of Neanderfunk gluon-patches-fixes lowmem/tunneldigger-watchdog-shell
-(v2023.2.x/v2025.1.x, incl. FirmwareConfigs e362e4d) to Gluon v2021.1.x.
+Port von Neanderfunk gluon-patches-fixes lowmem/tunneldigger-watchdog-shell
+(v2023.2.x/v2025.1.x, inkl. FirmwareConfigs e362e4d) auf Gluon v2021.1.x.
 
-- Shell instead of Lua: the watchdog runs every 5 minutes; on 4/32 devices
-  the Lua runtime and simple-uci come from flash each time (measured on a
-  WDR3600: cold 0.8-0.95 s in Lua, 0.3-0.4 s in shell).
-- Same decisions as the 2021.1 Lua version, including its pid file check.
-- New: without an IPv4 address on br-wan no restart; tunneldigger (IPv4 only)
-  reaches no broker then, a restart just sets up the same failing loop.
+- Shell statt Lua: Der Watchdog laeuft alle 5 Minuten; auf 4/32-Geraeten
+  kommen Lua-Laufzeit und simple-uci dabei jedes Mal vom Flash (gemessen am
+  WDR3600: kalt 0,8-0,95 s in Lua, 0,3-0,4 s in Shell).
+- Gleiche Entscheidungen wie die Lua-Fassung von 2021.1, einschliesslich
+  ihrer Pruefung der PID-Datei.
+- Neu: Ohne IPv4-Adresse an br-wan kein Neustart; tunneldigger (nur IPv4)
+  erreicht dann keinen Broker, ein Neustart setzt nur dieselbe vergebliche
+  Schleife neu auf.
 
-The script moves from luasrc/ to files/: luasrcdiet would break shell.
-
+Das Skript wandert von luasrc/ nach files/: luasrcdiet wuerde Shell zerstoeren.
 ---
 diff --git a/package/gluon-mesh-vpn-tunneldigger/files/usr/bin/tunneldigger-watchdog b/package/gluon-mesh-vpn-tunneldigger/files/usr/bin/tunneldigger-watchdog
 new file mode 100755

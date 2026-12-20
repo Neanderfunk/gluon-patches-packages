@@ -1,15 +1,17 @@
 # Gluon-Patches zu den Neanderfunk-Paketen (v2021.1.x)
 
-*Patches for Gluon v2021.1.x / OpenWrt 19.07 that go together with packages
-from the [Neanderfunk/packages](https://github.com/Neanderfunk/packages) feed,
-branch `v2021.1.x`. Used by Freifunk im Neanderland (Neanderfunk) for the last
-"Sackgasse" build for 4/32 devices. `apply.sh` applies all of them in order.*
+*Patches für Gluon v2021.1.x / OpenWrt 19.07, die zu Paketen aus dem Feed
+[Neanderfunk/packages](https://github.com/Neanderfunk/packages) gehören, Branch
+`v2021.1.x`. Im Einsatz bei Freifunk im Neanderland (Neanderfunk) für den
+letzten Build der "Sackgasse" für 4/32-Geräte. `apply.sh` wendet alle in
+fester Reihenfolge an.*
 
-Zweig `v2021.1.x` passt zu Gluon v2021.1.x (Ende `3181e496`, OpenWrt 19.07)
-und zum Feed-Zweig `v2021.1.x`. Angelegt am 04.10.2026 für die Überarbeitung
+Branch `v2021.1.x` passt zu Gluon v2021.1.x (Ende `3181e496`, OpenWrt 19.07)
+und zum Feed-Branch `v2021.1.x`. Angelegt am 04.10.2026 für die Überarbeitung
 der Sackgasse (FirmwareConfigs `v2021.x`, `docs/ueberarbeitung-2026.md`). Die
-Statusseiten- und Setup-Mode-Patches der höheren Zweige gehören zu 2023.2/2025.1
-und fehlen hier.
+Statusseiten- und Setup-Mode-Patches der höheren Branches sind hier, soweit
+übernommen, zurückportiert (unten); OWE, privates WLAN und der eigene
+Übersetzungskatalog fehlen.
 
 ## Anwenden
 
