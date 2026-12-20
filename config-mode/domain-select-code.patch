@@ -8,7 +8,7 @@ sortiert. Ein langer Name wird im geschlossenen Feld hinten eher
 abgeschnitten, der Code bleibt immer lesbar. Der Wert der Option bleibt der
 Code; das JavaScript von Karte und Vorgabe-Hostname liest nur den Wert.
 
-Setzt auf domain-select-current auf (dieselbe Datei). Wunsch adorfer
+Setzt auf domain-select-current auf (dieselbe Datei). Wunsch vom
 19.11.2026. Offline-Test: config-mode/domain-select-code.test.lua.
 
 diff --git a/package/gluon-config-mode-domain-select/luasrc/lib/gluon/config-mode/wizard/0200-domain-select.lua b/package/gluon-config-mode-domain-select/luasrc/lib/gluon/config-mode/wizard/0200-domain-select.lua

@@ -6,7 +6,7 @@ cgi-bin/portal).
 Browser mit "nur HTTPS" bzw. "immer sichere Verbindungen" versuchen auch
 bei 192.168.1.1 zuerst https://. Ohne Dienst auf Port 443 sehen die
 Nutzenden nur eine Fehlerseite, "es kommt gar nichts". Eine
-Zertifikatswarnung ist besser als das (adorfer, 16.10.2026).
+Zertifikatswarnung ist besser als das (16.10.2026).
 
   S50uhttpd       derselbe uhttpd lauscht zusaetzlich mit -s 0.0.0.0:443,
                   selbstsigniertes Zertifikat (EC P-256, CN 192.168.1.1).

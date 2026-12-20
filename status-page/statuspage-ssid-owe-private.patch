@@ -17,7 +17,7 @@ statuspage-i18n.patch).
 
 Live wie die Client-SSID: neanderfunk-respondd liefert je Radio owe_ssid
 (leer = aus) und private (true/false). Die SSID des privaten WLANs liefert
-respondd bewusst nicht - seine Daten gehen an Karte und Kollektoren (adorfer);
+respondd bewusst nicht - seine Daten gehen an Karte und Kollektoren;
 sie steht nur im HTML beim Laden: "Privates WLAN: an (<SSID>)", live wechselt
 an/aus. Neue Formatierer nfSsid und nfOnOff in status-page.js/.min.js, Texte
 'on'/'off' aus dem Katalog per data-translations.
@@ -50,7 +50,7 @@ index 6bdc96e..dc1b730 100644
 +	-- hochgekommen. Den Schluessel des privaten WLANs zeigt die Seite nie, sie
 +	-- ist ohne Anmeldung erreichbar. Die SSID des privaten WLANs steht nur hier
 +	-- im HTML: live meldet neanderfunk-respondd nur an/aus, weil seine Daten
-+	-- an Karte und Kollektoren gehen (adorfer, 01.10.2026).
++	-- an Karte und Kollektoren gehen (01.10.2026).
 +	local function ap_ssid(section, ifname)
 +		if not uci:get('wireless', section) then
 +			return nil

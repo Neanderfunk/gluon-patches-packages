@@ -3,7 +3,7 @@ Statusseite: Domain-Code hinter dem Domainnamen
 In der Zeile "Domain" steht hinter dem Anzeigenamen aus site.domain_names
 der Code der Domain in Klammern, etwa "Neanderfunk Diaspora (21_dias)".
 In der Multi-Domain-Firmware tragen mehrere Domains denselben Anzeigenamen
-(LVR-HPH), und die Nummer ist das, wonach gefragt wird. Wunsch adorfer
+(LVR-HPH), und die Nummer ist das, wonach gefragt wird. Wunsch vom
 17.11.2026. Ohne Domains (Single-Domain-Site) fehlt die Zeile wie bisher.
 
 Setzt auf dem Zustand nach statuspage-ddhcpd auf.

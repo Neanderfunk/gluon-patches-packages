@@ -1,6 +1,6 @@
 Statusseite: Ethernet-Link als "1000 FDX" / "100 HDX" statt "1000 MBit/s".
 
-Wunsch adorfer (04.10.2026): kurz wie auf Switch-Aufklebern. Mit bekannter
+Wunsch (04.10.2026): kurz wie auf Switch-Aufklebern. Mit bekannter
 Duplex-Angabe (neanderfunk-respondd liefert sie je Port aus ethtool, also bei
 DSA und eigenen Netzwerkkarten) "<speed> FDX" bzw. "<speed> HDX", ohne sie
 "<speed>TX". Kein Link weiter "–", Link ohne bekannte Geschwindigkeit "up".

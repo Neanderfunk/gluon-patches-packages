@@ -9,7 +9,7 @@ reiner Text und wird escaped.
 
 Anlass: Halteverbot-Domain 25_hvb. Der Hinweis (nicht hier betreiben, wird
 verschoben, ggf. Ortung) soll nur bei dieser Domain stehen, nicht fuer
-alle im Einleitungstext. Wunsch adorfer 19.11.2026.
+alle im Einleitungstext. Wunsch vom 19.11.2026.
 
 Setzt auf domain-select-code auf (dieselbe Datei). Offline-Test:
 config-mode/domain-select-hint.test.lua.

@@ -11,7 +11,7 @@ etwas laeuft; im Normalbetrieb erscheint nichts. Vorrang:
   Ohne Gateway seit 12 min                       (island)
 
 Vom Laden der Seite. Der letzte Domainwechsel (last_switch) steht nur in
-respondd und im Login-Banner. Wunsch adorfer (22.11.2026): die Seite nicht
+respondd und im Login-Banner. Wunsch (22.11.2026): die Seite nicht
 ueberladen. Texte im Katalog neanderfunk-status-page.
 
 Setzt auf statuspage-domaincode auf (Zeile direkt unter dem Domainnamen).

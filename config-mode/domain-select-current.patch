@@ -11,7 +11,7 @@ einfach speicherte, landete dort (Fehler aus 2023.2.6).
 
 Jetzt steht die aktuelle Domain (gluon.core.domain) immer in der Liste und
 ist immer vorbelegt; fuer alle anderen versteckten Domains gilt hide_domain
-weiter. Auftrag adorfer 18.11.2026. Offline-Test:
+weiter. Auftrag vom 18.11.2026. Offline-Test:
 config-mode/domain-select-current.test.lua.
 
 diff --git a/package/gluon-config-mode-domain-select/luasrc/lib/gluon/config-mode/wizard/0200-domain-select.lua b/package/gluon-config-mode-domain-select/luasrc/lib/gluon/config-mode/wizard/0200-domain-select.lua

@@ -1,6 +1,6 @@
 Statusseite: Rolle je Ethernet-Port (DSA) bzw. je Portgruppe (swconfig).
 
-Wunsch adorfer (04.10.2026): pro LAN-Port die Rolle, ein Buchstabe reicht;
+Wunsch (04.10.2026): pro LAN-Port die Rolle, ein Buchstabe reicht;
 bei Geraeten ohne DSA wenigstens, ob LAN auf Mesh oder Client steht.
 
 Die Rolle kommt beim Laden aus /etc/config/gluon (gluon.iface_*.role), wie
@@ -10,7 +10,7 @@ nodestatus sie liest: "/lan", "/wan", "/single" stehen fuer die Ports in
 - DSA (Ports einzeln in neanderfunk-respondd statistics.neanderfunk.ethernet):
   dritte Spalte in der Ethernet-Tabelle mit der Rolle ausgeschrieben,
   "Uplink/VPN" (dort laeuft das Mesh-VPN), "Mesh", "Client"; mehrere durch
-  Komma, notfalls mit Umbruch (adorfer: Buchstaben weglassen, passt so).
+  Komma, notfalls mit Umbruch (Buchstaben weglassen, passt so).
   Mit neanderfunk-port-roles (iface_port_<port>) je Port verschieden.
 - swconfig (LAN ist eth0.1 am Switch, respondd kennt keine Ports): eine Zeile
   je Gruppe, "LAN  Mesh" / "WAN  Uplink/VPN", Device im Tooltip, "all

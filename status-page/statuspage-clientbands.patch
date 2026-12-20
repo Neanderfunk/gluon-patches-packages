@@ -4,7 +4,7 @@ Gluon zeigt "Wireless 2.4 GHz" und "Wireless 5 GHz" immer, auch auf Geraeten
 ohne das Band (841 ohne 5 GHz, CPE510/NanoStation M5 ohne 2.4 GHz, ERX ohne
 WLAN) - dort steht dauerhaft 0. Die Zeile erscheint jetzt nur, wenn es ein
 wifi-device mit diesem Band gibt (uci wireless, band 2g/5g wie
-gluon.wireless.foreach_radio). Gemeldet von adorfer 07.10.2026.
+gluon.wireless.foreach_radio). Gemeldet 07.10.2026.
 
 Setzt auf dem Zustand nach statuspage-linkformat auf.
 

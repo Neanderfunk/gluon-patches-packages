@@ -6,7 +6,7 @@ neanderfunk.default_hostname (Paket neanderfunk-default-hostname im Feed):
 "dias-WDR3600-1b8c" statt "dias-6466b3ce1b8c". Fehlt das Paket oder kennt
 es das Image nicht, bleibt es bei Gluons Form. Wirkt beim ersten Start
 (upgrade/030-system) und im Wizard (0100-hostname); bestehende Knoten
-behalten ihren Namen. Nur Gluon 2025.1 (adorfer 05.10.2026: kein Backport).
+behalten ihren Namen. Nur Gluon 2025.1 (05.10.2026: kein Backport).
 
 diff --git a/package/gluon-core/luasrc/usr/lib/lua/gluon/util.lua b/package/gluon-core/luasrc/usr/lib/lua/gluon/util.lua
 --- a/package/gluon-core/luasrc/usr/lib/lua/gluon/util.lua

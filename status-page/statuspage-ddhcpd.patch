@@ -16,7 +16,7 @@ Roaming rein: ein Client mit Adresse eines anderen Knotens ist hierher
 gekommen; raus: ein anderer Knoten fragt fuer einen Client dieses Knotens.
 Laeuft der Daemon nicht, steht nur "Status: aus" da.
 
-Wunsch adorfer (06.11.2026, ueber Supernodes und Routing). Texte im Katalog
+Wunsch (06.11.2026). Texte im Katalog
 neanderfunk-status-page. Ohne neanderfunk-ddhcpd kein Block.
 
 Ein eigener Patch der Statusseiten-Kette, nach statuspage-compact.

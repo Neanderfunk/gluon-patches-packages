@@ -3,7 +3,7 @@ Gluon-Statuspage: Gateway mit Hostnamen statt nur MAC
 Die Zeile "Gateway" zeigte nur die Originator-MAC (bei uns
 02:ca:ff:ee:<NN>:<SS>, den Supernode). Jetzt steht dort der Hostname,
 z. B. "kallisto_ffnefd21", die MAC bleibt als Tooltip am Namen. Gewuenscht
-von adorfer (03.10.2026).
+(03.10.2026).
 
 Den Namen liefert das CGI cgi-bin/dyn/gateway-name aus dem Feed-Paket
 neanderfunk-status-page. Es fragt das Gateway selbst per respondd (Unicast

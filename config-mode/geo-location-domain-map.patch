@@ -13,7 +13,7 @@ Domain. Das passiert nur, solange der Knoten keine Position hat und niemand
 auf die Karte geklickt oder Koordinaten eingetippt hat, und es bewegt nur den
 Ausschnitt, nie die Koordinaten. Die Werte aller Domains liest
 geo-location-osm.lua serverseitig aus /lib/gluon/domains/*.json; nachgeladen
-wird nichts. Auftrag adorfer 18.11.2026. Offline-Test:
+wird nichts. Auftrag vom 18.11.2026. Offline-Test:
 config-mode/geo-location-domain-map.test.lua.
 
 Setzt auf status-page/web-static-version auf (Kontext in map.html).

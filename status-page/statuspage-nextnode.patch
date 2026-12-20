@@ -4,7 +4,7 @@ Unter "IP address" eine Zeile "Next node" mit IPv4 und IPv6 des Next-Node
 (site.next_node.ip4/ip6, auch domainspezifisch, ueber gluon.site) als Links
 in einer Zeile, durch ein Leerzeichen getrennt, darunter ein HTTP-Link auf den ersten Namen aus site.next_node.name (bei uns
 http://nextnode/). Unter diesen Adressen ist der Webserver jedes Knotens
-ebenfalls erreichbar. Fehlen ip4 und ip6, entfaellt die Zeile. Wunsch adorfer
+ebenfalls erreichbar. Fehlen ip4 und ip6, entfaellt die Zeile. Wunsch vom
 12.10.2026. Text aus dem Katalog neanderfunk-status-page ("Next node").
 
 Setzt auf dem Zustand nach statuspage-clientbands auf.
