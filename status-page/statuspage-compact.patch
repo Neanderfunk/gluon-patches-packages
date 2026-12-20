@@ -17,7 +17,7 @@ Abstände in der Senkrechten etwa halbiert:
 
 Schriftgrößen bleiben. Geändert sind die SCSS-Quelle und die
 vorkompilierte status-page.css (von Hand, wie statuspage-darkmode).
-FB4040 Schulstr7 bei 1920x950: linke Spalte endet bei ~805 px statt
+FRITZ!Box 4040 bei 1920x950: linke Spalte endet bei ~805 px statt
 unterhalb von 950 px.
 
 Setzt auf dem Zustand nach statuspage-darkmode auf (gleiche Zeile der CSS).

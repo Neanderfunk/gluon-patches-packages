@@ -38,10 +38,9 @@ Einzeln: das Skript samt seiner Patchdateien und `lib-patch.sh` kopieren,
 Struktur `<gruppe>/…` und `lib-patch.sh` eine Ebene darüber beibehalten, und
 aus dem Gluon-Verzeichnis aufrufen, etwa `cd gluon && <repo>/setup-mode-network/setup-mode-hostnames.sh`.
 Die Skripte sind idempotent: Ist ein Patch schon drin, melden sie das und
-machen weiter. Scheitert einer, brechen sie mit Fehler ab. Ausnahme: Die
-`status-page/`-Kette läuft nur auf einem frischen Baum durch. Ein zweiter Lauf
-bricht bei `statuspage-hwdetails` ab, weil `statuspage-respondd` dessen Teil
-umgeschrieben hat.
+machen weiter. Scheitert einer, brechen sie mit Fehler ab. Das gilt auch für
+die ganze `status-page/`-Kette (zweimal hintereinander auf Gluon v2025.1.x
+geprüft, 20.12.2026).
 
 ## Inhalt
 
@@ -160,7 +159,7 @@ Senkrechte Abstände etwa halbiert (Leerzeile nach jedem Eintrag 16 -> 8 px,
 Überschriften, Tabellenzeilen, Spalten oben/unten, Kopfzeile), damit die
 linke Spalte auf einem 1080er-Monitor auch im Browserfenster ohne Scrollen
 passt (Wunsch adorfer 13.10.2026). SCSS und vorkompilierte CSS; setzt auf
-`statuspage-darkmode` auf. An der FB4040 Schulstr7 per Bind-Mount geprüft:
+`statuspage-darkmode` auf. An einer FRITZ!Box 4040 per Bind-Mount geprüft:
 bei 1920x950 endet die linke Spalte bei ~805 px.
 
 ### status-page/statuspage-ddhcpd
