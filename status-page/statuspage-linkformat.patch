@@ -11,7 +11,7 @@ Geaendert sind das Lua-Format fuer den ersten Wert (status-page.html) und der
 Formatierer nfLink fuer die Live-Werte, in status-page.js und von Hand in
 status-page.min.js (wie in statuspage-respondd).
 
-Getestet per bind-mount am Cudy WR3000S (26100312bro): erster Wert und
+Getestet per bind-mount am Cudy WR3000S: erster Wert und
 Live-Update "1000 FDX"; nfLink mit allen Faellen (FDX, HDX mit possible,
 TX ohne Duplex, kein Link, up, kein Objekt) einzeln geprueft.
 

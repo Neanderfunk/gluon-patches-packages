@@ -27,7 +27,7 @@ REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # damit alle Patch-Repos gleich aufgerufen werden.
 PRE_UPDATE=()
 
-# Zwei Ketten, jede auf ihre eigenen Dateien; zwischen den Ketten ist die
+# Fuenf Gruppen, jede auf ihre eigenen Dateien; zwischen den Gruppen ist die
 # Reihenfolge egal, innerhalb nicht (README, Abhaengigkeiten).
 POST_UPDATE=(
   status-page/statuspage-moredetails.sh         # Statusseite: weitere MACs und Gluon-Version

@@ -20,10 +20,9 @@ nodestatus sie liest: "/lan", "/wan", "/single" stehen fuer die Ports in
 Texte aus dem Katalog neanderfunk-status-page (Feed): "Uplink/VPN", "Mesh",
 "Client", "all ports".
 
-Getestet per bind-mount auf 26100312bro: grw-cudyWR3000Sv1-80e0 (DSA,
-lan1-4 Mesh, wan Uplink/VPN; Doppelrolle per uci-Delta "Uplink/VPN, Mesh")
-und dias-WR3600-test-1b8c (swconfig, LAN Mesh, WAN Uplink/VPN), in Chromium
-dargestellt.
+Getestet per bind-mount an einem Cudy WR3000S (DSA, lan1-4 Mesh, wan
+Uplink/VPN; Doppelrolle per uci-Delta "Uplink/VPN, Mesh") und einem
+TL-WDR3600 (swconfig, LAN Mesh, WAN Uplink/VPN), in Chromium dargestellt.
 
 Setzt auf dem Stand nach statuspage-distance-wired.sh auf.
 

@@ -15,10 +15,8 @@ eingehängt, die Patches laufen aber vom Gluon-Verzeichnis aus.
 Die Branches folgen Gluon: `v2025.1.x` passt zu Gluon v2025.1.x (OpenWrt 24.10,
 Kernel 6.6) und zum Feed-Branch `v2025.1.x`; `v2023.2.x` zu Gluon v2023.2.x.
 
-Auf `v2025.1.x` ist die Statusseiten-Kette gegen die 2025.1-Statusseite neu
-aufgesetzt: SSID und HT-Modus je Radio stehen dort schon upstream (7c040c2d),
-`statuspage-ssid` traegt nur noch unsere Abweichungen (robuste Zeilen,
-Offline-SSID-Zeile). Die Statusseite sieht aus wie auf v2023.2.x im Feld.
+SSID und HT-Modus je Radio zeigt Gluon 2025.1 selbst (7c040c2d);
+`statuspage-ssid` ergänzt nur die Offline-SSID-Zeile und robustere Zeilen.
 
 ## Anwenden
 
@@ -31,7 +29,7 @@ make update
 <dieses Repo>/apply.sh post-update
 ```
 
-Beide Gruppen laufen post-update; `pre-update` tut hier nichts und ist nur da,
+Alle Skripte laufen post-update; `pre-update` tut hier nichts und ist nur da,
 damit alle Patch-Repos gleich aufgerufen werden.
 
 Einzeln: das Skript samt seiner Patchdateien und `lib-patch.sh` kopieren,
@@ -70,18 +68,17 @@ geprüft, 20.12.2026).
 | `setup-mode-network/setup-mode-captive.sh` | Portal-Erkennung der Clients führt auf die Setup-Seite | |
 | `setup-mode-network/setup-mode-wifi.sh` | dnsmasq an br-setup, Portal-Umleitung | `neanderfunk-setup-wifi` |
 | `setup-mode-network/setup-mode-tls.sh` | Config-Mode auch per https auf Port 443, selbstsigniertes Zertifikat aus `px5g` in /tmp | Feature `tls` (sonst nur Port 80) |
-| `config-mode/network-one-role.sh` | Seite „Netzwerk“: genau eine Rolle je Schnittstelle (Radio-Buttons Uplink, Mesh, Client), Uplink + Mesh nur per SSH; im Browser bestätigt (D-Link M60, 26111822bro, 19.11.2026) | passt zu `neanderfunk-port-roles` |
+| `config-mode/network-one-role.sh` | Seite „Netzwerk“: genau eine Rolle je Schnittstelle (Radio-Buttons Uplink, Mesh, Client), Uplink + Mesh nur per SSH; im Browser bestätigt (D-Link M60, 19.11.2026) | passt zu `neanderfunk-port-roles` |
 | `config-mode/domain-select-current.sh` | Domain-Auswahl: aktuelle Domain immer in der Liste und vorbelegt, auch versteckt (frischer Knoten in `default_domain`) | |
 | `config-mode/domain-select-code.sh` | Domain-Auswahl: Code vor dem Namen („01_vel: Velbert“), sortiert nach Code; setzt auf `domain-select-current` auf | |
 | `config-mode/domain-select-hint.sh` | Hinweis unter der Domain-Auswahl, nur solange eine bestimmte Domain gewählt ist (Text aus site/i18n `gluon-config-mode:domain-hint:<code>`); setzt auf `domain-select-code` auf | |
 | `config-mode/autoupdater-hinweis.sh` | Seite „Automatische Updates“: Erklärung, wozu sie gut sind (Sicherheitsupdates, Knoten bleibt bei Änderungen im Netz nicht zurück); neue msgid in pot/de/fr von `gluon-web-autoupdater` | |
 | `config-mode/geo-location-domain-map.sh` | Karte im Wizard startet auf der aktuellen Domain und folgt der Domain-Auswahl, solange keine Position gesetzt ist; Domain-Schlüssel `neanderfunk_map` | Multi-Domain-Site mit `neanderfunk_map` je Domain |
 | `respondd/respondd-wifi-frequency.sh` | respondd meldet die Frequenz (MHz) je WLAN-Interface in `neighbours.wifi`, damit die Karte das Band einer Verbindung zeigen kann. Übernommen von 4830.org ([ffgtso/site-4830-v2025.1](https://github.com/ffgtso/site-4830-v2025.1) `28c7644`) | Auswertung in yanic/meshviewer offen |
-| `hostname/default-hostname.sh` | Vorgabe-Hostname neuer Knoten `<Präfix><Modell>-<4 Stellen der node_id>` (etwa `dias-WDR3600-1b8c`) | `neanderfunk-default-hostname` |
+| `hostname/default-hostname.sh` | Vorgabe-Hostname neuer Knoten `<Präfix><Modell>-<4 Stellen der node_id>` (etwa `<Präfix>WDR3600-1a2b`) | `neanderfunk-default-hostname` |
 
-Alle Skripte laufen post-update. `setup-mode-hostnames` und
-`setup-mode-captive` brauchen kein Paket; sie gehören hierher, weil
-`setup-mode-wifi` auf ihnen aufbaut und die Setup-Seite aus
+`setup-mode-hostnames` und `setup-mode-captive` brauchen kein Paket; sie
+gehören hierher, weil `setup-mode-wifi` auf ihnen aufbaut und die Setup-Seite aus
 `neanderfunk-setup-mode` das Ziel ist.
 
 ## Abhängigkeiten
@@ -91,13 +88,19 @@ Alle Skripte laufen post-update. `setup-mode-hostnames` und
   `web-static-version` → `i18n` → `ssid-owe-private` (setzt auf `i18n` auf,
   läuft nach `darkmode`) → `gateway-name` → `distance-wired` → `portroles` → `linkformat` →
   `clientbands` → `nextnode` → `compact` → `ddhcpd` → `domaincode` →
-  `domainhelper`, wie in `apply.sh`. Nur in dieser Reihenfolge oder als Ganzes übernehmen.
+  `domainhelper`, wie in `apply.sh`. In dieser Reihenfolge oder als Ganzes übernehmen. Einzeln
+  gehen nur `moredetails`, `ssid`, `web-static-version`, `darkmode` und
+  `domaincode`.
   `statuspage-i18n` braucht das Feed-Paket `neanderfunk-status-page` für die
   Übersetzungen; ohne es erscheinen die Zeilen englisch.
-  `statuspage-darkmode` ändert nur das Stylesheet und hängt an keinem
-  Glied der Kette.
+  `statuspage-darkmode` ändert nur das Stylesheet und braucht selbst nichts
+  aus der Kette, aber `compact` setzt darauf auf. `web-static-version` ist
+  entbehrlich.
   Ohne `neanderfunk-respondd` entfallen Ethernet-Tabelle und Hardware-Zeilen;
   ohne `neanderfunk-ssid-changer` bleibt es bei einer Zahl statt der Zähler.
+* **`config-mode/`**: `domain-select-current` → `domain-select-code` →
+  `domain-select-hint` ändern dieselbe Datei, nur in dieser Reihenfolge. Die
+  übrigen Skripte sind unabhängig.
 * **`setup-mode-network/`**: `setup-mode-captive` baut auf
   `setup-mode-hostnames` auf, `setup-mode-wifi` auf beiden, `setup-mode-tls`
   auf `setup-mode-captive` und `setup-mode-wifi`.
@@ -116,49 +119,49 @@ Alle Skripte laufen post-update. `setup-mode-hostnames` und
 
 ### status-page/statuspage-portroles
 
-Rolle je Ethernet-Port in der Statusseite (Wunsch vom 04.10.2026): bei DSA
+Rolle je Ethernet-Port in der Statusseite: bei DSA
 eine dritte Spalte je Port mit der Rolle ausgeschrieben ("Uplink/VPN", "Mesh",
-"Client", mehrere durch Komma). Bei swconfig-Geraeten (WDR3600 u. a.), wo
+"Client", mehrere durch Komma). Bei swconfig-Geräten (WDR3600 u. a.), wo
 respondd keine einzelnen Ports kennt, eine Zeile je Gruppe ("LAN Mesh",
 "WAN Uplink/VPN"). Quelle ist gluon.iface_* beim Laden der Seite. Texte im
 Katalog neanderfunk-status-page. Getestet am Cudy WR3000S (DSA) und WDR3600
 (swconfig).
 
-Nebenbei (04.10.2026): Die Merkmale von statuspage-moredetails,
+Die Merkmale von statuspage-moredetails,
 -hwdetails und -ethlinks standen nach der ganzen Kette nicht mehr im Baum
-(spaetere Patches schreiben die Stellen um). Ein zweiter Lauf auf demselben
+(spätere Patches schreiben die Stellen um). Ein zweiter Lauf auf demselben
 Baum brach deshalb ab. Jetzt Merkmale, die nach dem Patch und im Endstand
-stehen (mesh_if.other, cpu_model, ethlinks); doppelt angewendet geprueft.
+stehen (mesh_if.other, cpu_model, ethlinks); doppelt angewendet geprüft.
 
 ### status-page/statuspage-linkformat
 
-Ethernet-Link kurz wie auf Switch-Aufklebern (Wunsch vom 04.10.2026):
+Ethernet-Link kurz wie auf Switch-Aufklebern:
 "1000 FDX" / "100 HDX" mit bekannter Duplex-Angabe (DSA, eigene Karten),
 sonst "1000TX". Lua-Format und JS-Formatierer nfLink (auch min.js).
 
 ### status-page/statuspage-clientbands
 
-"Wireless 2.4 GHz" und "Wireless 5 GHz" unter Clients nur, wenn das Geraet ein
+"Wireless 2.4 GHz" und "Wireless 5 GHz" unter Clients nur, wenn das Gerät ein
 Radio in diesem Band hat (uci `wifi-device`, `band` 2g/5g). Gluon zeigt beide
 immer, auf einem 841 also dauerhaft "5 GHz: 0", auf CPE510/NanoStation M5
-"2.4 GHz: 0", auf ERX und x86 beide. Gemeldet 07.10.2026.
+"2.4 GHz: 0", auf ERX und x86 beide.
 
 ### status-page/statuspage-nextnode
 
 Unter "IP address" die Zeile "Next node": IPv4 und IPv6 des Next-Node aus
-`site.next_node` (domainspezifisch ueber `gluon.site`) als Links in einer
-Zeile (Leerzeichen dazwischen, 12.10.), darunter
+`site.next_node` (domainspezifisch über `gluon.site`) als Links in einer
+Zeile (Leerzeichen dazwischen), darunter
 `http://<erster Name>/` (bei uns `http://nextnode/`). Unter diesen Adressen
 ist der Webserver jedes Knotens ebenfalls erreichbar. Fehlen beide Adressen,
-entfaellt die Zeile. Text aus `neanderfunk-status-page`. Wunsch vom
-12.10.2026; am WDR3600 1b8c (26100702bro) per Bind-Mount geprueft.
+entfällt die Zeile. Text aus `neanderfunk-status-page`. Am TL-WDR3600 per
+Bind-Mount geprüft.
 
 ### status-page/statuspage-compact
 
 Senkrechte Abstände etwa halbiert (Leerzeile nach jedem Eintrag 16 -> 8 px,
 Überschriften, Tabellenzeilen, Spalten oben/unten, Kopfzeile), damit die
 linke Spalte auf einem 1080er-Monitor auch im Browserfenster ohne Scrollen
-passt (Wunsch vom 13.10.2026). SCSS und vorkompilierte CSS; setzt auf
+passt. SCSS und vorkompilierte CSS; setzt auf
 `statuspage-darkmode` auf. An einer FRITZ!Box 4040 per Bind-Mount geprüft:
 bei 1920x950 endet die linke Spalte bei ~805 px.
 
@@ -170,17 +173,16 @@ Blöcke frei/eigene/fremd, Leases vergeben/angeboten/frei und „nicht lokal“,
 Roaming seit Start rein/raus, IPv4-Clients und wie viele davon aus dem
 ddhcpd-Bereich. Zahlen live aus `statistics.neanderfunk.ddhcpd` und
 `clients_ipv4` (`neanderfunk-respondd`), Texte aus
-`neanderfunk-status-page`. Läuft der Daemon nicht, nur „Status: aus“. Wunsch
-06.11.2026. Nicht am Gerät geprüft.
+`neanderfunk-status-page`. Läuft der Daemon nicht, nur „Status: aus“.
+Nicht am Gerät geprüft.
 
 ### status-page/statuspage-domaincode
 
 In der Zeile „Domain“ steht hinter dem Anzeigenamen der Code der Domain in
 Klammern, etwa „Neanderfunk Diaspora (21_dias)“. In der Multi-Domain-Firmware
-tragen mehrere Domains denselben Anzeigenamen (LVR-HPH), gefragt wird nach
+tragen mehrere Domains denselben Anzeigenamen, gefragt wird nach
 der Nummer. Ohne Domains (Single-Domain-Site) fehlt die Zeile wie bisher.
-Setzt auf `statuspage-ddhcpd` auf. Wunsch vom 17.11.2026; an einem
-Testknoten mit 26111701bro per Bind-Mount geprüft.
+An einem Testknoten per Bind-Mount geprüft.
 
 ### status-page/statuspage-domainhelper
 
@@ -191,9 +193,9 @@ aus 18_nefuk, Wechsel in 23 min“, „Domainbrücke zu 18_nefuk an lan3
 getrennt“, „Domainbrücke zu 21_dias an eth0“ oder „Ohne Gateway seit
 12 min“, in dieser Rangfolge. Im Normalbetrieb erscheint nichts; der letzte
 Domainwechsel steht nur in respondd und im Login-Banner. Vom Laden der
-Seite. Setzt auf `statuspage-domaincode` auf. Wunsch vom 22.11.2026.
+Seite. Setzt auf `statuspage-domaincode` auf.
 Geprüft: Logik mit nachgestellten Werten (lua5.1), die Seite rendert auf
-einem M60 (26111912bro) ohne Fehler; die Zeile selbst braucht den Build mit
+einem M60 ohne Fehler; die Zeile selbst braucht den Build mit
 neanderfunk-respondd 2.
 
 ### config-mode/domain-select-current
@@ -204,8 +206,8 @@ konfiguriert gilt. Ein frisch geflashter Knoten ohne erkannte Altwerte steht
 nach `005-set-domain` in `default_domain` (Multi-Image: `25_hvb`, versteckt).
 Ohne Vorbelegung zeigte der Browser den ersten Eintrag nach Namen, und wer
 einfach speicherte, landete dort. Jetzt steht die aktuelle Domain immer in der
-Liste und ist vorbelegt; andere versteckte Domains bleiben versteckt. Auftrag
-18.11.2026. Offline-Test ohne Gluon (fünf Fälle: frisch, Altwerte
+Liste und ist vorbelegt; andere versteckte Domains bleiben versteckt.
+Offline-Test ohne Gluon (fünf Fälle: frisch, Altwerte
 erkannt, Altwerte auf versteckte Domain, konfiguriert, konfiguriert in
 `default_domain`):
 
@@ -219,10 +221,10 @@ Gegen die ungepatchte Datei scheitert der Fall „frisch“.
 
 Jeder Eintrag der Domain-Auswahl trägt den Code vor dem Namen, etwa
 „01_vel: Velbert“, und die Liste ist nach Code sortiert. Mehrere Domains
-tragen denselben Namen (LVR-HPH), gefragt wird nach der Nummer. Ein langer
+tragen denselben Namen, gefragt wird nach der Nummer. Ein langer
 Name wird im geschlossenen Feld hinten eher abgeschnitten, der Code bleibt
 lesbar. Der Wert der Option bleibt der Code. Setzt auf
-`domain-select-current` auf (dieselbe Datei). Wunsch vom 19.11.2026.
+`domain-select-current` auf (dieselbe Datei).
 Offline-Test ohne Gluon (gegen die Datei ohne diesen Patch schlägt er fehl):
 
 ```
@@ -237,9 +239,8 @@ solange eine Domain gewählt ist, für die die Site einen Text hat: Schlüssel
 `gluon-config-mode:domain-hint:25_hvb`. Der Hinweis hängt per `depends` an
 der Auswahl und blendet sich beim Umschalten ohne Neuladen ein und aus. Ohne
 Schlüssel kein Hinweis; der Text ist reiner Text und wird escaped. Anlass:
-Halteverbot-Domain `25_hvb` (nicht hier betreiben, wird verschoben).
-Setzt auf `domain-select-code` auf (dieselbe Datei). Wunsch vom
-19.11.2026. Offline-Test ohne Gluon (gegen die Datei ohne diesen Patch
+eine Domain, die niemand von Hand wählen soll.
+Setzt auf `domain-select-code` auf (dieselbe Datei). Offline-Test ohne Gluon (gegen die Datei ohne diesen Patch
 schlägt er fehl):
 
 ```
@@ -261,9 +262,7 @@ dem der Site). Schaltet man im Wizard die Domain-Auswahl um, wandert der
 Ausschnitt zur gewählten Domain, aber nur, solange der Knoten keine Position
 hat und niemand auf die Karte geklickt oder Koordinaten eingetippt hat; die
 Koordinaten selbst ändert das nie. Die Werte aller Domains kommen serverseitig
-aus `/lib/gluon/domains/*.json`, nachgeladen wird nichts. Setzt auf
-`status-page/web-static-version` auf (`map.html`). Auftrag vom
-18.11.2026. Offline-Test der Domainwerte (zehn Prüfungen):
+aus `/lib/gluon/domains/*.json`, nachgeladen wird nichts. Offline-Test der Domainwerte (zehn Prüfungen):
 
 ```
 lua5.1 config-mode/geo-location-domain-map.test.lua <gluon>/package/gluon-config-mode-geo-location-osm/luasrc/usr/lib/lua/gluon/config-mode/geo-location-osm.lua

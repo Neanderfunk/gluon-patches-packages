@@ -16,7 +16,7 @@ Neuer Formatierer 'gateway' in status-page.js/.min.js: fragt einmal je
 Gateway-MAC (ohne Antwort nach 5 min erneut) und zeigt bis dahin die MAC,
 also genau das bisherige Bild. Ohne das Feed-Paket antwortet das CGI mit
 404, dann bleibt es bei der MAC. Gemessen am 03.10. auf WDR3600, 1043v2
-und M60 (26100213bro): erster Aufruf ~2,3 s, danach aus dem Zwischenspeicher.
+und M60: erster Aufruf ~2,3 s, danach aus dem Zwischenspeicher.
 
 Setzt auf dem Zustand nach statuspage-ssid-owe-private.sh auf.
 

@@ -3,7 +3,7 @@ Gluon-Core: Vorgabe-Hostname aus neanderfunk-default-hostname
 gluon.util.default_hostname() fragt zuerst das Lua-Modul
 neanderfunk.default_hostname (Paket neanderfunk-default-hostname im Feed):
 <hostname_prefix><Modell-Kurzname>-<letzte 4 der node_id>, etwa
-"dias-WDR3600-1b8c" statt "dias-6466b3ce1b8c". Fehlt das Paket oder kennt
+"<Praefix>WDR3600-1a2b" statt "<Praefix>02005e001a2b". Fehlt das Paket oder kennt
 es das Image nicht, bleibt es bei Gluons Form. Wirkt beim ersten Start
 (upgrade/030-system) und im Wizard (0100-hostname); bestehende Knoten
 behalten ihren Namen. Nur Gluon 2025.1 (05.10.2026: kein Backport).

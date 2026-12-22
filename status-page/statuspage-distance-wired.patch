@@ -6,7 +6,7 @@ aber nur in den Tabellen der WLAN-Schnittstellen; bei Nachbarn am Kabel
 (eth/mesh_other) ist tdDistance undefined. Folge: TypeError "Cannot set
 properties of undefined (setting 'textContent')" in der Konsole, und
 updated() lief fuer diesen Nachbarn nicht mehr ("Zuletzt gesehen").
-Gesehen am 03.10.2026 am 1043v2 (26100213bro, Position gesetzt) mit seinem
+Gesehen am 03.10.2026 am 1043v2 (Position gesetzt) mit seinem
 Nachbarn an eth1.1. Fehler aus Gluon selbst (v2025.1.x 0ad3ad5), hier nur
 die Bedingung um tdDistance ergaenzt, in status-page.js und .min.js
 (dort heisst die Zelle p).
