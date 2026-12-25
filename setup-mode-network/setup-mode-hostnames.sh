@@ -10,5 +10,5 @@
 echo "Setup-Mode: Hostnamen gluon.setup und setup.gluon"
 
 apply_patch "$PATCH_DIR/setup-mode-hostnames.patch" \
-  "package/gluon-setup-mode/files/lib/gluon/setup-mode/rc.d/S60dnsmasq" \
+  "package/gluon-setup-mode/files/lib/gluon/setup-mode/init.d/dnsmasq" \
   'SETUP_MODE_HOSTNAMES='

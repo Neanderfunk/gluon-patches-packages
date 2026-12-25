@@ -1,6 +1,6 @@
 # Gluon-Patches zu den Neanderfunk-Paketen
 
-*Patches für Gluon v2025.1.x / OpenWrt 24.10, die zu Paketen aus dem Feed
+*Patches für Gluon v2026.1.x / OpenWrt 25.12, die zu Paketen aus dem Feed
 [Neanderfunk/packages](https://github.com/Neanderfunk/packages) gehören: eine
 erweiterte Statusseite (neanderfunk-respondd, neanderfunk-ssid-changer), der
 Config-Mode und Netzdienste im Setup-Mode (neanderfunk-setup-mode,
@@ -12,10 +12,11 @@ neanderfunk-setup-wifi). Im Einsatz bei Freifunk im Neanderland (Neanderfunk).
 liegen nicht im Feed selbst: Der Feed wird unter `gluon/packages/<name>`
 eingehängt, die Patches laufen aber vom Gluon-Verzeichnis aus.
 
-Die Branches folgen Gluon: `v2025.1.x` passt zu Gluon v2025.1.x (OpenWrt 24.10,
-Kernel 6.6) und zum Feed-Branch `v2025.1.x`; `v2023.2.x` zu Gluon v2023.2.x.
+Die Branches folgen Gluon: `v2026.1.x` passt zu Gluon v2026.1.x (OpenWrt 25.12,
+Kernel 6.12) und zum Feed-Branch `v2026.1.x`; `v2025.1.x` zu Gluon v2025.1.x
+(OpenWrt 24.10, Kernel 6.6).
 
-SSID und HT-Modus je Radio zeigt Gluon 2025.1 selbst (7c040c2d);
+SSID und HT-Modus je Radio zeigt Gluon seit 2025.1 selbst (7c040c2d);
 `statuspage-ssid` ergänzt nur die Offline-SSID-Zeile und robustere Zeilen.
 
 ## Anwenden
@@ -37,8 +38,8 @@ Struktur `<gruppe>/…` und `lib-patch.sh` eine Ebene darüber beibehalten, und
 aus dem Gluon-Verzeichnis aufrufen, etwa `cd gluon && <repo>/setup-mode-network/setup-mode-hostnames.sh`.
 Die Skripte sind idempotent: Ist ein Patch schon drin, melden sie das und
 machen weiter. Scheitert einer, brechen sie mit Fehler ab. Das gilt auch für
-die ganze `status-page/`-Kette (zweimal hintereinander auf Gluon v2025.1.x
-geprüft, 20.12.2026).
+die ganze `status-page/`-Kette (zweimal hintereinander auf Gluon v2026.1
+geprüft, 25.12.2026).
 
 ## Inhalt
 
@@ -58,7 +59,7 @@ geprüft, 20.12.2026).
 | `status-page/statuspage-distance-wired.sh` | Statusseite: Entfernung nur bei WLAN-Nachbarn setzen; behebt einen TypeError aus Gluon bei Nachbarn am Kabel | |
 | `status-page/statuspage-portroles.sh` | Statusseite: Rolle je Ethernet-Port (DSA) bzw. je Portgruppe (swconfig) | `neanderfunk-status-page`, je Port verschieden mit `neanderfunk-port-roles` |
 | `status-page/statuspage-linkformat.sh` | Statusseite: Ethernet-Link als „1000 FDX“ / „100 HDX“ | `neanderfunk-respondd` |
-| `status-page/statuspage-clientbands.sh` | Statusseite: Clients je Band nur für Bänder, die das Gerät hat | |
+| `status-page/statuspage-clientbands.sh` | Statusseite: Zeile „Wireless 2.4 GHz“ nur, wenn das Gerät das Band hat (5 und 6 GHz macht Gluon selbst) | |
 | `status-page/statuspage-nextnode.sh` | Statusseite: Zeile „Next node“ mit IPv4, IPv6 und Namen als Links | `neanderfunk-status-page` |
 | `status-page/statuspage-compact.sh` | Statusseite: senkrechte Abstände etwa halbiert | |
 | `status-page/statuspage-ddhcpd.sh` | Statusseite: Block „DHCP (ddhcpd)“ mit Pool, Leases, Roaming seit Start und IPv4-Clients, live | `neanderfunk-respondd`, `neanderfunk-status-page`, `neanderfunk-ddhcpd` |
@@ -108,12 +109,32 @@ gehören hierher, weil `setup-mode-wifi` auf ihnen aufbaut und die Setup-Seite a
   ohne das Paket ändert es nichts.
 * **`hostname/`**: ein einzelner Patch an `gluon/util.lua`, hängt an keinem
   anderen; ohne das Paket `neanderfunk-default-hostname` ändert er nichts.
-  Nur Gluon 2025.1, kein Backport (05.10.2026).
+  Ab Gluon 2025.1.
 * Zwischen den Gruppen gibt es keine Abhängigkeit, und keine der
   Dateien wird von den anderen Neanderfunk-Patch-Repos
   ([gluon-patches-hardware](https://github.com/Neanderfunk/gluon-patches-hardware),
   [gluon-patches-fixes](https://github.com/Neanderfunk/gluon-patches-fixes))
   berührt.
+
+## Umstieg auf Gluon 2026.1 (25.12.2026)
+
+Alle Patches werden weiter gebraucht, keiner ist ganz in Gluon aufgegangen.
+
+* **Statusseite:** Kopf und Fuß stehen jetzt in `view/layout.html`, die Daten
+  für das JavaScript an `#request-data` statt am `<body>`. `web-static-version`
+  hängt die Version des Stylesheets deshalb im Layout an, `darkmode` färbt auch
+  die neue Navigation im Fuß. `clientbands` ist auf die 2,4-GHz-Zeile
+  geschrumpft, 5 und 6 GHz macht Gluon selbst. Der Seitentitel ist nur noch der
+  Hostname, so wie Gluon ihn setzt.
+* **Setup-Mode:** Die Skripte liegen unter `setup-mode/init.d/`, in `rc.d/` stehen
+  nur noch Symlinks. Inhaltlich unverändert.
+* `status-page.min.js` ist aus `status-page.js` mit terser erzeugt
+  (`terser status-page.js -c -m`), die CSS von Hand.
+
+Geprüft: Kette zweimal auf Gluon v2026.1 und zusammen mit
+gluon-patches-hardware und -fixes angewendet, Offline-Tests in `config-mode/`,
+Statusseite per Bind-Mount auf einem Knoten mit Gluon 2025.1 im Browser (hell
+und dunkel). Der Setup-Mode ist auf 2026.1 noch nicht am Gerät geprüft.
 
 ## Einzelne Patches
 
@@ -141,10 +162,9 @@ sonst "1000TX". Lua-Format und JS-Formatierer nfLink (auch min.js).
 
 ### status-page/statuspage-clientbands
 
-"Wireless 2.4 GHz" und "Wireless 5 GHz" unter Clients nur, wenn das Gerät ein
-Radio in diesem Band hat (uci `wifi-device`, `band` 2g/5g). Gluon zeigt beide
-immer, auf einem 841 also dauerhaft "5 GHz: 0", auf CPE510/NanoStation M5
-"2.4 GHz: 0", auf ERX und x86 beide.
+"Wireless 2.4 GHz" unter Clients nur, wenn das Gerät ein Radio in diesem Band
+hat. 5 und 6 GHz blendet Gluon seit 2026.1 selbst so aus, 2.4 GHz nicht: auf
+CPE510/NanoStation M5, ERX und x86 stünde dort dauerhaft 0.
 
 ### status-page/statuspage-nextnode
 

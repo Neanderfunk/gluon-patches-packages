@@ -22,10 +22,10 @@ neanderfunk-status-page. Ohne neanderfunk-ddhcpd kein Block.
 Ein eigener Patch der Statusseiten-Kette, nach statuspage-compact.
 
 diff --git a/package/gluon-status-page/files/lib/gluon/status-page/view/status-page.html b/package/gluon-status-page/files/lib/gluon/status-page/view/status-page.html
-index 44606655..ea31dc83 100644
+index eeb74931..47081d93 100644
 --- a/package/gluon-status-page/files/lib/gluon/status-page/view/status-page.html
 +++ b/package/gluon-status-page/files/lib/gluon/status-page/view/status-page.html
-@@ -315,6 +315,16 @@
+@@ -304,6 +304,16 @@
  	local function format_temp(t)
  		return string.format('%.0f °C', t)
  	end
@@ -42,8 +42,8 @@ index 44606655..ea31dc83 100644
  	-- Beides steht in einer Zeile "RAM/Flash". Fehlt ausnahmsweise einer der
  	-- Werte, haelt das Fragezeichen die Zuordnung zur Beschriftung aufrecht.
  	local ram_flash
-@@ -535,6 +545,43 @@
- 						<% end -%>
+@@ -512,6 +522,43 @@
+ 					<%- end %>
  					</tbody>
  				</table>
 +				<% if ddhcpd then -%>

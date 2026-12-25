@@ -11,4 +11,4 @@
 echo "Setup-Mode: Config-Mode auch per https (Port 443)"
 
 apply_patch "$PATCH_DIR/setup-mode-tls.patch" \
-  "package/gluon-config-mode-core/files/lib/gluon/setup-mode/rc.d/S50uhttpd" 'setup_tls'
+  "package/gluon-config-mode-core/files/lib/gluon/setup-mode/init.d/uhttpd" 'setup_tls'

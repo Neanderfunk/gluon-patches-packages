@@ -28,13 +28,15 @@ REFUSED; Lease an br-setup: router=[] dns=[192.168.1.1].
 Offen, nur in der Praxis zu pruefen: ob jedes Client-Betriebssystem bei
 REFUSED wirklich auf seinen anderen DNS-Server (WLAN) ausweicht.
 
---- a/package/gluon-setup-mode/files/lib/gluon/setup-mode/rc.d/S60dnsmasq
-+++ b/package/gluon-setup-mode/files/lib/gluon/setup-mode/rc.d/S60dnsmasq
+diff --git a/package/gluon-setup-mode/files/lib/gluon/setup-mode/init.d/dnsmasq b/package/gluon-setup-mode/files/lib/gluon/setup-mode/init.d/dnsmasq
+index d275b4bf..4979fa65 100755
+--- a/package/gluon-setup-mode/files/lib/gluon/setup-mode/init.d/dnsmasq
++++ b/package/gluon-setup-mode/files/lib/gluon/setup-mode/init.d/dnsmasq
 @@ -2,6 +2,12 @@
  
  SETUP_MODE_DHCP_RANGE=192.168.1.2,192.168.1.254
  
-+# Host names that resolve to the config mode (address as in S20network).
++# Host names that resolve to the config mode (address as in init.d/network).
 +# DNS answers nothing else: there is no upstream in setup mode, so every other
 +# query gets REFUSED and the client moves on to its other DNS servers.
 +SETUP_MODE_ADDR=192.168.1.1
@@ -43,7 +45,7 @@ REFUSED wirklich auf seinen anderen DNS-Server (WLAN) ausweicht.
  
  START=60
  
-@@ -10,8 +16,14 @@
+@@ -10,8 +16,14 @@ PROG=/usr/sbin/dnsmasq
  
  
  start_service() {

@@ -44,7 +44,7 @@ POST_UPDATE=(
   status-page/statuspage-distance-wired.sh     # Statusseite: Entfernung nur bei WLAN-Nachbarn (Gluon-Fehler)
   status-page/statuspage-portroles.sh          # Statusseite: Rolle je Ethernet-Port bzw. LAN-/WAN-Gruppe
   status-page/statuspage-linkformat.sh         # Statusseite: Ethernet-Link als 1000 FDX / 100 HDX
-  status-page/statuspage-clientbands.sh        # Statusseite: Clients je Band nur fuer vorhandene Baender
+  status-page/statuspage-clientbands.sh        # Statusseite: Zeile 2.4 GHz nur bei vorhandenem Band
   status-page/statuspage-nextnode.sh           # Statusseite: Next-Node-Adressen mit Link
   status-page/statuspage-compact.sh            # Statusseite: senkrecht kompakter (Abstaende halbiert)
   status-page/statuspage-ddhcpd.sh             # Statusseite: Block DHCP (ddhcpd), Pool, Leases, Roaming

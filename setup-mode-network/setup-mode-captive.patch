@@ -7,12 +7,12 @@ Betriebssysteme und Browser pruefen nach dem Verbinden eine feste
 HTTP-Adresse (Probe) und zeigen "Im Netzwerk anmelden", wenn die Antwort
 nicht stimmt. Genau das nutzen Hotspots und IoT-Geraete im AP-Modus. Hier:
 
-  S60dnsmasq    die bekannten Probe-Hosts (Apple, Android/Google, Xiaomi,
+  init.d/dnsmasq    die bekannten Probe-Hosts (Apple, Android/Google, Xiaomi,
                 Huawei, Windows inkl. der NCSI-DNS-Probe, Firefox (auch der
                 neue Host firefox-portal-detection.com, am S24 Ultra gesehen),
                 GNOME/Ubuntu/Debian/KDE/Arch) loesen auf 192.168.1.1 auf,
                 wie gluon.setup mit --address und --local.
-  S50uhttpd     -E /cgi-bin/portal: jeder Pfad, den es nicht gibt (also
+  init.d/uhttpd     -E /cgi-bin/portal: jeder Pfad, den es nicht gibt (also
                 /generate_204, /hotspot-detect.html, /connecttest.txt ...),
                 geht an den 404-Handler.
   cgi-bin/portal  antwortet mit 302 auf http://192.168.1.1/cgi-bin/config.
@@ -32,12 +32,51 @@ der Setup-Mode gibt Clients kein IPv6.
 Am Kabel wirkt das vor allem bei Windows und GNOME/NetworkManager; Apple und
 Android pruefen nur im WLAN (Setup-WLAN ist fuer 2025.1 vorgemerkt).
 
---- a/package/gluon-setup-mode/files/lib/gluon/setup-mode/rc.d/S60dnsmasq
-+++ b/package/gluon-setup-mode/files/lib/gluon/setup-mode/rc.d/S60dnsmasq
+diff --git a/package/gluon-config-mode-core/files/lib/gluon/config-mode/www/cgi-bin/portal b/package/gluon-config-mode-core/files/lib/gluon/config-mode/www/cgi-bin/portal
+new file mode 100755
+index 00000000..8708eb32
+--- /dev/null
++++ b/package/gluon-config-mode-core/files/lib/gluon/config-mode/www/cgi-bin/portal
+@@ -0,0 +1,16 @@
++#!/bin/sh
++
++# 404 handler of the config mode's uhttpd (-E in init.d/uhttpd). Unknown paths,
++# above all the connectivity checks of client operating systems
++# (/generate_204, /hotspot-detect.html, /connecttest.txt, ...), are
++# redirected to the setup page. The client then offers its captive portal
++# sign-in, and that opens the setup page.
++
++URL=http://192.168.1.1/cgi-bin/config
++
++printf 'Status: 302 Found\r\n'
++printf 'Location: %s\r\n' "$URL"
++printf 'Cache-Control: no-store\r\n'
++printf 'Content-Type: text/html\r\n'
++printf '\r\n'
++printf '<a href="%s">%s</a>\n' "$URL" "$URL"
+diff --git a/package/gluon-config-mode-core/files/lib/gluon/setup-mode/init.d/uhttpd b/package/gluon-config-mode-core/files/lib/gluon/setup-mode/init.d/uhttpd
+index efd1d612..0330811a 100755
+--- a/package/gluon-config-mode-core/files/lib/gluon/setup-mode/init.d/uhttpd
++++ b/package/gluon-config-mode-core/files/lib/gluon/setup-mode/init.d/uhttpd
+@@ -7,8 +7,9 @@ USE_PROCD=1
+ UHTTPD_BIN="/usr/sbin/uhttpd"
+ 
+ start_service() {
++	# -E: unknown paths go to the setup page, see cgi-bin/portal
+ 	procd_open_instance
+ 	procd_set_param respawn
+-	procd_set_param command "$UHTTPD_BIN" -f -h /lib/gluon/config-mode/www -x /cgi-bin -A 1 -R -p 0.0.0.0:80
++	procd_set_param command "$UHTTPD_BIN" -f -h /lib/gluon/config-mode/www -x /cgi-bin -E /cgi-bin/portal -A 1 -R -p 0.0.0.0:80
+ 	procd_close_instance
+ }
+diff --git a/package/gluon-setup-mode/files/lib/gluon/setup-mode/init.d/dnsmasq b/package/gluon-setup-mode/files/lib/gluon/setup-mode/init.d/dnsmasq
+index 4979fa65..b35f5abd 100755
+--- a/package/gluon-setup-mode/files/lib/gluon/setup-mode/init.d/dnsmasq
++++ b/package/gluon-setup-mode/files/lib/gluon/setup-mode/init.d/dnsmasq
 @@ -3,11 +3,24 @@
  SETUP_MODE_DHCP_RANGE=192.168.1.2,192.168.1.254
  
- # Host names that resolve to the config mode (address as in S20network).
+ # Host names that resolve to the config mode (address as in init.d/network).
 -# DNS answers nothing else: there is no upstream in setup mode, so every other
 -# query gets REFUSED and the client moves on to its other DNS servers.
  SETUP_MODE_ADDR=192.168.1.1
@@ -45,7 +84,7 @@ Android pruefen nur im WLAN (Setup-WLAN ist fuer 2025.1 vorgemerkt).
  
 +# Connectivity-check hosts of common operating systems and browsers. Resolved
 +# to the config mode, the client's captive portal detection lands here, and
-+# the 404 handler of uhttpd (S50uhttpd) redirects it to the setup page.
++# the 404 handler of uhttpd (init.d/uhttpd) redirects it to the setup page.
 +SETUP_MODE_PROBE_HOSTNAMES='
 +	captive.apple.com www.appleiana.com www.ibook.info www.itools.info www.airport.us www.thinkdifferent.us
 +	connectivitycheck.gstatic.com connectivitycheck.android.com clients3.google.com
@@ -61,7 +100,7 @@ Android pruefen nur im WLAN (Setup-WLAN ist fuer 2025.1 vorgemerkt).
  
  START=60
  
-@@ -18,7 +31,7 @@
+@@ -18,7 +31,7 @@ PROG=/usr/sbin/dnsmasq
  start_service() {
  	local addresses='' name
  
@@ -70,35 +109,3 @@ Android pruefen nur im WLAN (Setup-WLAN ist fuer 2025.1 vorgemerkt).
  		addresses="$addresses --address=/$name/$SETUP_MODE_ADDR --local=/$name/"
  	done
  
---- a/package/gluon-config-mode-core/files/lib/gluon/setup-mode/rc.d/S50uhttpd
-+++ b/package/gluon-config-mode-core/files/lib/gluon/setup-mode/rc.d/S50uhttpd
-@@ -7,8 +7,9 @@
- UHTTPD_BIN="/usr/sbin/uhttpd"
- 
- start_service() {
-+	# -E: unknown paths go to the setup page, see cgi-bin/portal
- 	procd_open_instance
- 	procd_set_param respawn
--	procd_set_param command "$UHTTPD_BIN" -f -h /lib/gluon/config-mode/www -x /cgi-bin -A 1 -R -p 0.0.0.0:80
-+	procd_set_param command "$UHTTPD_BIN" -f -h /lib/gluon/config-mode/www -x /cgi-bin -E /cgi-bin/portal -A 1 -R -p 0.0.0.0:80
- 	procd_close_instance
- }
---- /dev/null
-+++ b/package/gluon-config-mode-core/files/lib/gluon/config-mode/www/cgi-bin/portal
-@@ -0,0 +1,16 @@
-+#!/bin/sh
-+
-+# 404 handler of the config mode's uhttpd (-E in S50uhttpd). Unknown paths,
-+# above all the connectivity checks of client operating systems
-+# (/generate_204, /hotspot-detect.html, /connecttest.txt, ...), are
-+# redirected to the setup page. The client then offers its captive portal
-+# sign-in, and that opens the setup page.
-+
-+URL=http://192.168.1.1/cgi-bin/config
-+
-+printf 'Status: 302 Found\r\n'
-+printf 'Location: %s\r\n' "$URL"
-+printf 'Cache-Control: no-store\r\n'
-+printf 'Content-Type: text/html\r\n'
-+printf '\r\n'
-+printf '<a href="%s">%s</a>\n' "$URL" "$URL"

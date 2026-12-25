@@ -1,7 +1,7 @@
 #!/bin/bash
 #
-# Statusseite: Clients je Band nur fuer Baender, die das Geraet hat, siehe Kopf
-# des Patches.
+# Statusseite: Zeile "Wireless 2.4 GHz" nur, wenn das Geraet das Band hat (5 und
+# 6 GHz macht Gluon selbst), siehe Kopf des Patches.
 #
 # Setzt auf dem Zustand nach statuspage-linkformat.sh auf.
 #
@@ -10,8 +10,8 @@
 
 . "$(dirname "${BASH_SOURCE[0]}")/../lib-patch.sh"
 
-echo "Gluon-Statuspage: Clients je Band nur fuer vorhandene Baender"
+echo "Gluon-Statuspage: Clients 2.4 GHz nur bei vorhandenem Band"
 
 apply_patch "$PATCH_DIR/statuspage-clientbands.patch" \
   "package/gluon-status-page/files/lib/gluon/status-page/view/status-page.html" \
-  "has_band\['5g'\]"
+  "device_uses_band(uci, '2g')"

@@ -1,6 +1,6 @@
 Setup-Mode: Config-Mode auch per https auf Port 443 (Geraete mit TLS).
 
-Setzt auf setup-mode-captive und setup-mode-wifi auf (S50uhttpd mit -E,
+Setzt auf setup-mode-captive und setup-mode-wifi auf (init.d/uhttpd mit -E,
 cgi-bin/portal).
 
 Browser mit "nur HTTPS" bzw. "immer sichere Verbindungen" versuchen auch
@@ -8,7 +8,7 @@ bei 192.168.1.1 zuerst https://. Ohne Dienst auf Port 443 sehen die
 Nutzenden nur eine Fehlerseite, "es kommt gar nichts". Eine
 Zertifikatswarnung ist besser als das (16.10.2026).
 
-  S50uhttpd       derselbe uhttpd lauscht zusaetzlich mit -s 0.0.0.0:443,
+  init.d/uhttpd       derselbe uhttpd lauscht zusaetzlich mit -s 0.0.0.0:443,
                   selbstsigniertes Zertifikat (EC P-256, CN 192.168.1.1).
                   Schluessel entsteht bei jedem Start in den Setup-Mode in
                   /tmp/setup-mode-tls (px5g): nichts im Flash, kein
@@ -27,7 +27,7 @@ Ohne Feature tls (tiny, lowmem_dualradio) fehlen px5g bzw. libustream-ssl,
 dann bleibt es bei Port 80 wie bisher.
 
 diff --git a/package/gluon-config-mode-core/files/lib/gluon/config-mode/www/cgi-bin/portal b/package/gluon-config-mode-core/files/lib/gluon/config-mode/www/cgi-bin/portal
-index 962ace9..e82160d 100755
+index 0e05b747..d91dbcea 100755
 --- a/package/gluon-config-mode-core/files/lib/gluon/config-mode/www/cgi-bin/portal
 +++ b/package/gluon-config-mode-core/files/lib/gluon/config-mode/www/cgi-bin/portal
 @@ -12,7 +12,11 @@ case "$SERVER_ADDR" in
@@ -36,17 +36,17 @@ index 962ace9..e82160d 100755
  esac
 -URL="http://$HOST/cgi-bin/config"
 +# Same scheme as the request: the config mode also answers on port 443
-+# (S50uhttpd), and a browser that came in via https stays there.
++# (init.d/uhttpd), and a browser that came in via https stays there.
 +SCHEME=http
 +[ "$HTTPS" = on ] && SCHEME=https
 +URL="$SCHEME://$HOST/cgi-bin/config"
  
  printf 'Status: 302 Found\r\n'
  printf 'Location: %s\r\n' "$URL"
-diff --git a/package/gluon-config-mode-core/files/lib/gluon/setup-mode/rc.d/S50uhttpd b/package/gluon-config-mode-core/files/lib/gluon/setup-mode/rc.d/S50uhttpd
-index 0330811..bdbdf68 100755
---- a/package/gluon-config-mode-core/files/lib/gluon/setup-mode/rc.d/S50uhttpd
-+++ b/package/gluon-config-mode-core/files/lib/gluon/setup-mode/rc.d/S50uhttpd
+diff --git a/package/gluon-config-mode-core/files/lib/gluon/setup-mode/init.d/uhttpd b/package/gluon-config-mode-core/files/lib/gluon/setup-mode/init.d/uhttpd
+index 0330811a..bdbdf68b 100755
+--- a/package/gluon-config-mode-core/files/lib/gluon/setup-mode/init.d/uhttpd
++++ b/package/gluon-config-mode-core/files/lib/gluon/setup-mode/init.d/uhttpd
 @@ -5,11 +5,40 @@ START=50
  USE_PROCD=1
  
@@ -90,7 +90,7 @@ index 0330811..bdbdf68 100755
  	procd_close_instance
  }
 diff --git a/package/gluon-tls/Makefile b/package/gluon-tls/Makefile
-index 6d02e49..ecd3a46 100644
+index 6d02e49f..ecd3a465 100644
 --- a/package/gluon-tls/Makefile
 +++ b/package/gluon-tls/Makefile
 @@ -5,7 +5,7 @@ PKG_NAME:=gluon-tls
