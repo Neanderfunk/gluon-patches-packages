@@ -65,6 +65,7 @@ geprüft, 25.12.2026).
 | `status-page/statuspage-ddhcpd.sh` | Statusseite: Block „DHCP (ddhcpd)“ mit Pool, Leases, Roaming seit Start und IPv4-Clients, live | `neanderfunk-respondd`, `neanderfunk-status-page`, `neanderfunk-ddhcpd` |
 | `status-page/statuspage-domaincode.sh` | Statusseite: Domain-Code hinter dem Domainnamen, etwa „Neanderfunk Diaspora (21_dias)“ | |
 | `status-page/statuspage-domainhelper.sh` | Statusseite: höchstens eine Zeile „Domain-Helfer“, nur wenn neanderfunk-domainhelper gerade etwas tut | neanderfunk-respondd 2, neanderfunk-domainhelper |
+| `status-page/statuspage-menu-top.sh` | Statusseite: Menü für weitere Seiten (Gluon 2026.1) direkt unter der Kopfzeile statt am Seitenende | |
 | `setup-mode-network/setup-mode-hostnames.sh` | `gluon.setup` und `setup.gluon` per DNS auf 192.168.1.1 | |
 | `setup-mode-network/setup-mode-captive.sh` | Portal-Erkennung der Clients führt auf die Setup-Seite | |
 | `setup-mode-network/setup-mode-wifi.sh` | dnsmasq an br-setup, Portal-Umleitung | `neanderfunk-setup-wifi` |
@@ -89,7 +90,7 @@ gehören hierher, weil `setup-mode-wifi` auf ihnen aufbaut und die Setup-Seite a
   `web-static-version` → `i18n` → `ssid-owe-private` (setzt auf `i18n` auf,
   läuft nach `darkmode`) → `gateway-name` → `distance-wired` → `portroles` → `linkformat` →
   `clientbands` → `nextnode` → `compact` → `ddhcpd` → `domaincode` →
-  `domainhelper`, wie in `apply.sh`. In dieser Reihenfolge oder als Ganzes übernehmen. Einzeln
+  `domainhelper` → `menu-top`, wie in `apply.sh`. In dieser Reihenfolge oder als Ganzes übernehmen. Einzeln
   gehen nur `moredetails`, `ssid`, `web-static-version`, `darkmode` und
   `domaincode`.
   `statuspage-i18n` braucht das Feed-Paket `neanderfunk-status-page` für die
@@ -217,6 +218,18 @@ Seite. Setzt auf `statuspage-domaincode` auf.
 Geprüft: Logik mit nachgestellten Werten (lua5.1), die Seite rendert auf
 einem M60 ohne Fehler; die Zeile selbst braucht den Build mit
 neanderfunk-respondd 2.
+
+### status-page/statuspage-menu-top
+
+Gluon 2026.1 zeigt auf der Statusseite ein Menü, sobald ein Paket einen
+Controller in `/lib/gluon/status-page/controller/` ablegt, aber am
+Seitenende. Der Patch setzt es in `layout.html` direkt unter die Kopfzeile,
+die Einträge nebeneinander, bei Platzmangel umbrochen. Der Mechanismus bleibt
+der von Gluon. Ohne weitere Seiten bleibt die Seite unverändert.
+Setzt auf `web-static-version`, `statuspage-darkmode` und
+`statuspage-compact` auf.
+Geprüft am 28.12.2026 in einer VM mit Gluon 2026.1 und einem Test-Controller
+im Browser: 390, 900 und 1400 px, hell und dunkel, dazu ohne Controller.
 
 ### config-mode/domain-select-current
 
