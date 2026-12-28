@@ -1,0 +1,30 @@
+Setup-Mode: DHCP-Server erst, wenn am Kabel kein anderer antwortet.
+
+Setzt auf setup-mode-wifi auf.
+
+Gluon vergibt im Setup-Mode auf den LAN-Ports sofort Adressen. Steckt der
+Knoten in einem Bestandsnetz (etwa nach "sysupgrade -n"), bekommen dessen
+Geraete Adressen aus 192.168.1.0/24 und keinen Internetzugang mehr. Das
+Paket neanderfunk-setup-mode sucht deshalb zuerst nach einem DHCP-Server und
+schreibt das Ergebnis nach /var/gluon/setup-mode/lan-state (README dort).
+
+  init.d/dnsmasq    startet nur bei "server". Ohne das Paket gibt es die Datei
+                nicht, dann startet dnsmasq wie bisher.
+
+--- a/package/gluon-setup-mode/files/lib/gluon/setup-mode/init.d/dnsmasq
++++ b/package/gluon-setup-mode/files/lib/gluon/setup-mode/init.d/dnsmasq
+@@ -31,6 +31,14 @@
+ start_service() {
+ 	local addresses='' name
+ 
++	# neanderfunk-setup-mode looks for another DHCP server on the LAN ports
++	# first and starts this service when there is none. Without that package,
++	# the file does not exist.
++	case "$(cat /var/gluon/setup-mode/lan-state 2>/dev/null)" in
++		''|server) ;;
++		*) return 0 ;;
++	esac
++
+ 	for name in $SETUP_MODE_HOSTNAMES $SETUP_MODE_PROBE_HOSTNAMES; do
+ 		addresses="$addresses --address=/$name/$SETUP_MODE_ADDR --local=/$name/"
+ 	done
